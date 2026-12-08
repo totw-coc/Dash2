@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fa">
+<title>Study Space — Medical Learning Dashboard</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#202735;--muted:#788394;--line:#e8ecf1;--accent:#5578c8;--soft:#edf2ff;--green:#39866b;--greenbg:#edf7f2;--amber:#a9792c;--amberbg:#fbf5e9;--red:#bd6262;--shadow:0 5px 22px rgba(30,45,70,.045)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #9ab0e8;outline-offset:2px}
+.app{max-width:1320px;margin:auto;padding:24px 22px 55px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px}.logo{width:39px;height:39px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--accent);font-size:20px}.brand h1{font-size:18px;letter-spacing:-.5px;margin:0}.brand p{margin:0;color:var(--muted);font-size:11px}.today{color:var(--muted);font-size:12px}
+.layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:18px}.sidebar{align-self:start;position:sticky;top:15px;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:10px}.nav-label{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#a0a8b3;font-weight:700;padding:10px 10px 5px}.nav{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;text-align:left;color:#667182;padding:10px;border-radius:9px;font-size:13px;margin:2px 0}.nav .ico{width:18px;text-align:center}.nav.active{background:var(--soft);color:var(--accent);font-weight:650}.nav:hover:not(.active){background:#f7f8fa}.content{min-width:0}.page{display:none}.page.active{display:block}.page-title{display:flex;justify-content:space-between;align-items:flex-end;margin:3px 0 17px;gap:10px}.page-title h2{font-size:22px;letter-spacing:-.7px;margin:0}.page-title p{color:var(--muted);font-size:12px;margin:3px 0 0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:var(--shadow);min-width:0}.panel h3{font-size:14px;margin:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.muted{color:var(--muted)}.tiny{font-size:11px}.small{font-size:12px}.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.dash-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:8px 12px;font-size:12px;font-weight:600}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.soft{background:var(--soft);border-color:var(--soft);color:var(--accent)}.btn.danger{color:var(--red)}.btn:disabled{opacity:.45;cursor:not-allowed}.input,select,textarea{border:1px solid var(--line);background:#fbfcfd;color:var(--ink);border-radius:9px;padding:9px 10px;width:100%;min-width:0}.input:focus,select:focus,textarea:focus{border-color:#a9bce8;outline:none}.row{display:flex;align-items:center;gap:8px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label{font-size:11px;color:var(--muted)}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.form-grid .wide{grid-column:1/-1}.stat{padding:15px;border:1px solid #eef1f5;background:#fafbfd;border-radius:11px}.stat strong{font-size:24px;display:block;letter-spacing:-.8px}.stat span{font-size:11px;color:var(--muted)}.bar{height:7px;background:#edf0f4;border-radius:20px;overflow:hidden}.bar>i{height:100%;display:block;background:var(--green);border-radius:20px}.empty{padding:22px 8px;text-align:center;color:#a0a8b3;font-size:12px}.list{display:flex;flex-direction:column;gap:8px}.item{border:1px solid #eef1f4;border-radius:10px;padding:10px 11px;display:flex;align-items:center;gap:9px}.item-main{flex:1;min-width:0}.item-main strong{display:block;font-size:12px;overflow-wrap:anywhere}.item-main small{color:var(--muted);font-size:11px}.tag{display:inline-block;border-radius:20px;padding:3px 7px;background:#f1f3f6;color:#697586;font-size:10px;white-space:nowrap}.tag.blue{background:var(--soft);color:var(--accent)}.tag.green{background:var(--greenbg);color:var(--green)}.tag.amber{background:var(--amberbg);color:var(--amber)}.task-check{accent-color:var(--accent)}.timer{text-align:center;padding:24px}.clock{font-size:clamp(65px,9vw,88px);line-height:1.2;letter-spacing:-5px;font-weight:650;font-variant-numeric:tabular-nums;margin:13px 0}.modes{display:flex;justify-content:center;gap:6px;margin:13px 0}.mode{border:0;background:transparent;color:var(--muted);border-radius:8px;padding:7px 11px;font-size:12px}.mode.active{background:var(--soft);color:var(--accent);font-weight:650}.timer-actions{display:flex;justify-content:center;gap:8px}.timer-meta{border-top:1px solid var(--line);margin-top:20px;padding-top:14px;display:flex;justify-content:space-around;color:var(--muted);font-size:11px}.taskline{display:flex;gap:8px;margin-bottom:10px}.taskline input{flex:1}.checkrow{display:flex;align-items:center;gap:8px}.checkrow span{flex:1}.done{text-decoration:line-through;color:#aab1ba}.note{min-height:100px;resize:vertical}.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;align-items:end;height:140px;padding-top:12px}.daycol{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}.daybar{width:min(25px,70%);min-height:3px;background:#8ba2d9;border-radius:5px 5px 2px 2px}.daycol small{font-size:10px;color:var(--muted)}.daycol b{font-size:10px;color:#667182;font-weight:500}.flashcard{min-height:190px;border:1px solid var(--line);border-radius:13px;background:#fbfcfe;padding:25px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:19px;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}.flashcard small{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px}.answer{font-size:15px;font-weight:450}.review-buttons{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.review-buttons .btn{min-width:90px}.calc-result{font-size:24px;font-weight:650;letter-spacing:-.5px;padding:14px;background:#f7f9fc;border-radius:10px;margin-top:10px}.calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.file-row{display:flex;align-items:center;gap:10px}.file-row .item-main{min-width:0}.schedule-time{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:650;font-size:12px}.divider{height:1px;background:var(--line);margin:13px 0}.hint{font-size:11px;color:var(--muted);line-height:1.5}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#263246;color:white;padding:9px 14px;border-radius:9px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}.toast.show{opacity:1}.hidden{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow-x:auto;gap:3px;padding:7px}.nav-label{display:none}.nav{white-space:nowrap;width:auto;flex:0 0 auto;padding:9px}.nav .ico{display:none}.dash-grid{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.app{padding:16px 12px 40px}.top{margin-bottom:14px}.today{font-size:10px}.page-title h2{font-size:19px}.panel{padding:15px}.g2,.g3,.calc-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.timer{padding:18px 10px}.clock{font-size:72px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">✳</div><div><h1>Study Space</h1><p>Medical learning, made a little simpler.</p></div></div><div class="today" id="todayLabel"></div></header>
+<div class="layout">
+<aside class="sidebar">
+<div class="nav-label">Workspace</div>
+<button class="nav active" data-page="home"><span class="ico">⌂</span>Overview</button>
+<button class="nav" data-page="tasks"><span class="ico">☑</span>Tasks & schedule</button>
+<button class="nav" data-page="tracker"><span class="ico">▤</span>Medical tracker</button>
+<button class="nav" data-page="flashcards"><span class="ico">▣</span>Flashcards</button>
+<button class="nav" data-page="calculator"><span class="ico">＋</span>Calculators</button>
+<button class="nav" data-page="library"><span class="ico">▧</span>Reference library</button>
+<button class="nav" data-page="analytics"><span class="ico">▥</span>Analytics</button>
+<div class="nav-label">Tools</div>
+<button class="nav" data-page="settings"><span class="ico">⚙</span>Settings & data</button>
+</aside>
+<main class="content">
+<section class="page active" id="page-home">
+<div class="page-title"><div><h2>Good studying starts here.</h2><p id="welcomeLine">Your workspace for focused learning.</p></div><span class="tag blue" id="todayFocusTag">Today's focus</span></div>
+<div class="dash-grid">
+<div class="panel timer">
+<div class="tiny muted" style="letter-spacing:1.2px;text-transform:uppercase">Pomodoro timer</div>
+<div class="modes"><button class="mode active" data-mode="focus">Focus</button><button class="mode" data-mode="short">Short break</button><button class="mode" data-mode="long">Long break</button></div>
+<div class="clock" id="clock">25:00</div><div class="small muted" id="timerStatus">Ready when you are.</div>
+<div class="timer-actions" style="margin-top:18px"><button class="btn primary" id="startTimer">Start focus</button><button class="btn" id="resetTimer">Reset</button></div>
+<div class="timer-meta"><span>Sessions today: <b id="timerSessions">0</b></span><span>Focus minutes: <b id="timerMinutes">0</b></span></div>
+</div>
+<div class="grid">
+<div class="panel"><div class="panel-head"><h3>Today's progress</h3><span class="tiny muted" id="taskPercent">0%</span></div><div class="stat"><strong id="taskSummary">0 / 0</strong><span>Tasks completed</span></div><div class="bar" style="margin-top:12px"><i id="taskBar" style="width:0%"></i></div><p class="hint" id="dueSummary" style="margin:10px 0 0">Add a task to get started.</p></div>
+<div class="panel"><div class="panel-head"><h3>Due for review</h3><span class="tag blue" id="dueCards">0 cards</span></div><div class="stat"><strong id="dueCount">0</strong><span>Flashcards ready to review</span></div><button class="btn soft" style="margin-top:12px" data-goto="flashcards">Start review →</button></div>
+</div>
+</div>
+<div class="grid g3" style="margin-top:14px">
+<div class="stat"><strong id="weekMinutes">0</strong><span>Focus minutes this week</span></div><div class="stat"><strong id="topicsDone">0</strong><span>Topics marked complete</span></div><div class="stat"><strong id="cardsCount">0</strong><span>Flashcards in your deck</span></div>
+</div>
+<div class="grid g2" style="margin-top:14px">
+<div class="panel"><div class="panel-head"><h3>Next on your schedule</h3><button class="btn" data-goto="tasks">View all</button></div><div id="homeSchedule" class="list"></div></div>
+<div class="panel"><div class="panel-head"><h3>Quick tasks</h3><button class="btn" data-goto="tasks">Manage</button></div><div id="homeTasks" class="list"></div></div>
+</div>
+</section>
+
+<section class="page" id="page-tasks">
+<div class="page-title"><div><h2>Tasks & schedule</h2><p>Turn your study intentions into a realistic plan.</p></div></div>
+<div class="grid g2">
+<div class="panel"><div class="panel-head"><h3>Task list</h3><span class="tiny muted" id="taskCounter">0 remaining</span></div>
+<form id="taskForm" class="taskline"><input class="input" id="taskText" placeholder="Add a study task..." maxlength="140"><button class="btn primary">Add</button></form>
+<div id="taskList" class="list"></div>
+</div>
+<div class="panel"><div class="panel-head"><h3>Study schedule</h3><span class="tiny muted">Upcoming sessions</span></div>
+<form id="scheduleForm" class="form-grid">
+<div class="field wide"><label>Session title</label><input class="input" id="scheduleTitle" required placeholder="e.g. Review acute stroke"></div>
+<div class="field"><label>Date</label><input class="input" id="scheduleDate" type="date" required></div>
+<div class="field"><label>Start time</label><input class="input" id="scheduleTime" type="time" required></div>
+<div class="field"><label>Duration (minutes)</label><input class="input" id="scheduleDuration" type="number" min="5" max="600" value="60"></div>
+<div class="field"><label>Category</label><select id="scheduleCategory"><option>Study</option><option>Reading</option><option>Practice</option><option>Revision</option><option>Other</option></select></div>
+<div class="wide"><button class="btn primary">Add to schedule</button></div>
+</form><div class="divider"></div><div id="scheduleList" class="list"></div>
+</div>
+</div>
+</section>
+
+<section class="page" id="page-tracker">
+<div class="page-title"><div><h2>Medical study tracker</h2><p>Organize learning by specialty, topic, and guideline.</p></div><button class="btn primary" id="addTopicBtn">+ Add topic</button></div>
+<div class="grid g3" style="margin-bottom:14px">
+<div class="stat"><strong id="trackerTotal">0</strong><span>Total topics</span></div><div class="stat"><strong id="trackerDone">0</strong><span>Completed</span></div><div class="stat"><strong id="trackerProgress">0%</strong><span>Completion</span></div>
+</div>
+<div class="panel"><div class="row wrap between" style="margin-bottom:13px"><input class="input" style="max-width:270px" id="topicSearch" placeholder="Search topics..."><select id="specialtyFilter" style="max-width:210px"><option value="">All specialties</option></select><select id="statusFilter" style="max-width:160px"><option value="">All statuses</option><option>Not started</option><option>In progress</option><option>Completed</option></select></div><div id="topicList" class="list"></div></div>
+<div class="panel" style="margin-top:14px"><div class="panel-head"><h3>Topic editor</h3><span class="tiny muted">Add or update your learning plan</span></div>
+<form id="topicForm" class="form-grid">
+<input type="hidden" id="topicId">
+<div class="field"><label>Topic</label><input class="input" id="topicName" required placeholder="e.g. Acute ischemic stroke"></div>
+<div class="field"><label>Specialty</label><select id="topicSpecialty"><option>Resuscitation</option><option>Cardiology</option><option>Neurology</option><option>Trauma</option><option>Critical Care</option><option>Pediatrics</option><option>Orthopedics</option><option>Toxicology</option><option>Obstetrics & Gynecology</option><option>Ultrasound</option><option>Procedures</option><option>Other</option></select></div>
+<div class="field"><label>Status</label><select id="topicStatus"><option>Not started</option><option>In progress</option><option>Completed</option></select></div>
+<div class="field"><label>Resource / guideline</label><input class="input" id="topicResource" placeholder="e.g. AHA guideline, local protocol"></div>
+<div class="field wide"><label>Notes</label><textarea id="topicNotes" rows="2" placeholder="Learning points, gaps, or follow-up..."></textarea></div>
+<div class="wide row"><button class="btn primary">Save topic</button><button class="btn" type="button" id="clearTopic">Clear</button></div>
+</form></div>
+</section>
+
+<section class="page" id="page-flashcards">
+<div class="page-title"><div><h2>Flashcards</h2><p>Active recall with spaced repetition — inspired by Anki.</p></div><button class="btn primary" id="newCardBtn">+ New card</button></div>
+<div class="grid g2">
+<div class="panel"><div class="panel-head"><h3>Review session</h3><span class="tag blue" id="reviewDueLabel">0 due</span></div>
+<div id="reviewEmpty" class="empty">No cards due right now. Add cards or come back later.</div>
+<div id="reviewArea" class="hidden"><div class="row between tiny muted" style="margin-bottom:10px"><span id="reviewPosition">Card 1</span><span id="reviewDeckCount"></span></div><div class="flashcard" id="flashcard"><div><small>Question</small><span id="flashQuestion"></span></div></div><div class="row" style="justify-content:center;margin:12px 0"><button class="btn soft" id="flipCard">Show answer</button></div><div id="gradeArea" class="review-buttons hidden"><button class="btn" data-grade="again">Again</button><button class="btn" data-grade="hard">Hard</button><button class="btn soft" data-grade="good">Good</button><button class="btn primary" data-grade="easy">Easy</button></div></div>
+<div class="divider"></div><div class="row between"><span class="small muted">Due cards</span><strong id="reviewDueCount">0</strong></div><div class="row between" style="margin-top:8px"><span class="small muted">Total cards</span><strong id="reviewTotalCount">0</strong></div>
+</div>
+<div class="panel"><div class="panel-head"><h3>Create a flashcard</h3><span class="tiny muted">Saved on this device</span></div>
+<form id="cardForm" class="form-grid"><div class="field wide"><label>Question / prompt</label><textarea id="cardFront" required rows="3" placeholder="What is the key feature...?"></textarea></div><div class="field wide"><label>Answer</label><textarea id="cardBack" required rows="4" placeholder="Write a concise answer..."></textarea></div><div class="field"><label>Deck / specialty</label><input class="input" id="cardDeck" placeholder="e.g. Cardiology" value="Emergency Medicine"></div><div class="field"><label>First review</label><select id="cardInitial"><option value="0">Due today</option><option value="1">Due tomorrow</option></select></div><div class="wide"><button class="btn primary">Save flashcard</button></div></form>
+</div>
+</div>
+<div class="panel" style="margin-top:14px"><div class="panel-head"><h3>Your deck</h3><input class="input" id="cardSearch" style="max-width:220px" placeholder="Search cards..."></div><div id="cardList" class="list"></div></div>
+</section>
+
+<section class="page" id="page-calculator">
+<div class="page-title"><div><h2>Clinical calculators</h2><p>Quick educational references for common calculations.</p></div><span class="tag amber">Verify before clinical use</span></div>
+<div class="panel" style="margin-bottom:14px"><p class="hint" style="margin:0">These tools are educational aids, not a substitute for clinical assessment, validated institutional tools, or current local protocols. Check units, assumptions, and results independently before using them in patient care.</p></div>
+<div class="calc-grid">
+<div class="panel"><h3>BMI</h3><p class="hint">Body mass index = weight / height².</p><div class="form-grid"><div class="field"><label>Weight (kg)</label><input class="input" type="number" id="bmiW" step="any" placeholder="70"></div><div class="field"><label>Height (cm)</label><input class="input" type="number" id="bmiH" step="any" placeholder="175"></div></div><div class="calc-result" id="bmiResult">—</div></div>
+<div class="panel"><h3>Corrected sodium for hyperglycemia</h3><p class="hint">Common estimate: add 1.6 mmol/L per 100 mg/dL glucose above 100. Some references use 2.4 at higher glucose.</p><div class="form-grid"><div class="field"><label>Measured Na (mmol/L)</label><input class="input" id="na" type="number" step="any" placeholder="130"></div><div class="field"><label>Glucose (mg/dL)</label><input class="input" id="glu" type="number" step="any" placeholder="400"></div></div><div class="calc-result" id="naResult">—</div></div>
+<div class="panel"><h3>Anion gap</h3><p class="hint">Without potassium: Na − (Cl + HCO₃).</p><div class="form-grid"><div class="field"><label>Na (mmol/L)</label><input class="input" id="agNa" type="number" step="any"></div><div class="field"><label>Cl (mmol/L)</label><input class="input" id="agCl" type="number" step="any"></div><div class="field wide"><label>HCO₃ (mmol/L)</label><input class="input" id="hco3" type="number" step="any"></div></div><div class="calc-result" id="agResult">—</div></div>
+<div class="panel"><h3>Corrected calcium</h3><p class="hint">Approximation: measured Ca + 0.8 × (4 − albumin). mg/dL and g/dL.</p><div class="form-grid"><div class="field"><label>Calcium (mg/dL)</label><input class="input" id="ca" type="number" step="any"></div><div class="field"><label>Albumin (g/dL)</label><input class="input" id="alb" type="number" step="any"></div></div><div class="calc-result" id="caResult">—</div></div>
+<div class="panel"><h3>Mean arterial pressure</h3><p class="hint">Approximation: (SBP + 2 × DBP) / 3.</p><div class="form-grid"><div class="field"><label>Systolic (mmHg)</label><input class="input" id="sbp" type="number" step="any"></div><div class="field"><label>Diastolic (mmHg)</label><input class="input" id="dbp" type="number" step="any"></div></div><div class="calc-result" id="mapResult">—</div></div>
+<div class="panel"><h3>IV fluid maintenance estimate</h3><p class="hint">Traditional 4-2-1 hourly rule. This is a calculation reference, not a fluid prescription.</p><div class="field"><label>Weight (kg)</label><input class="input" id="fluidW" type="number" step="any" placeholder="20"></div><div class="calc-result" id="fluidResult">—</div></div>
+</div>
+</section>
+
+<section class="page" id="page-library">
+<div class="page-title"><div><h2>Reference library</h2><p>Keep PDFs and learning resources in one place on this device.</p></div></div>
+<div class="panel"><div class="panel-head"><h3>Add a PDF or document</h3><span class="tiny muted">Local browser storage</span></div>
+<div class="row wrap"><input type="file" id="fileInput" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt" multiple class="input" style="max-width:420px"><span class="hint">PDFs open in a new browser tab. Other files can be downloaded.</span></div>
+<div class="divider"></div><div class="panel-head"><h3>Your resources</h3><span class="tiny muted" id="fileCount">0 files</span></div><div id="fileList" class="list"></div>
+</div>
+<div class="panel" style="margin-top:14px"><h3>Suggested organization</h3><p class="hint">Use descriptive filenames such as <b>Stroke — AHA Guideline.pdf</b>, <b>Airway — Review Notes.pdf</b>, or <b>Trauma — Local Protocol.pdf</b>. This library is private to this browser profile; it does not upload files to GitHub or sync across devices.</p></div>
+</section>
+
+<section class="page" id="page-analytics">
+<div class="page-title"><div><h2>Study analytics</h2><p>See your consistency and learning progress over time.</p></div><span class="tag green">Last 7 days</span></div>
+<div class="grid g3"><div class="stat"><strong id="analyticsMinutes">0</strong><span>Focus minutes (7 days)</span></div><div class="stat"><strong id="analyticsSessions">0</strong><span>Sessions (7 days)</span></div><div class="stat"><strong id="analyticsAverage">0</strong><span>Average minutes / day</span></div></div>
+<div class="panel" style="margin-top:14px"><div class="panel-head"><h3>Daily focus time</h3><span class="tiny muted">Minutes</span></div><div class="week" id="weekChart"></div></div>
+<div class="grid g2" style="margin-top:14px"><div class="panel"><div class="panel-head"><h3>Learning progress</h3></div><div class="stat"><strong id="analyticsTopics">0 / 0</strong><span>Topics completed</span></div><div class="bar" style="margin-top:12px"><i id="analyticsTopicBar" style="width:0%"></i></div></div><div class="panel"><div class="panel-head"><h3>Flashcard retention practice</h3></div><div class="stat"><strong id="analyticsCards">0</strong><span>Cards in your deck</span></div><p class="hint" id="analyticsDue" style="margin-bottom:0">No cards yet.</p></div></div>
+</section>
+
+<section class="page" id="page-settings">
+<div class="page-title"><div><h2>Settings & data</h2><p>Manage your preferences and keep a backup of your work.</p></div></div>
+<div class="grid g2">
+<div class="panel"><h3>Pomodoro durations</h3><p class="hint">Set your preferred focus and break lengths.</p><div class="form-grid"><div class="field"><label>Focus (minutes)</label><input class="input" id="setFocus" type="number" min="1" max="180"></div><div class="field"><label>Short break</label><input class="input" id="setShort" type="number" min="1" max="60"></div><div class="field"><label>Long break</label><input class="input" id="setLong" type="number" min="1" max="90"></div><div class="field"><label>Long break every</label><input class="input" id="setCycle" type="number" min="2" max="10"></div></div><button class="btn primary" id="saveSettings" style="margin-top:12px">Save settings</button></div>
+<div class="panel"><h3>Backup & restore</h3><p class="hint">Export your tasks, notes, flashcards, tracker, schedule, and study history as a JSON backup. PDF files are not included.</p><div class="row wrap"><button class="btn primary" id="exportData">Export backup</button><label class="btn" for="importData">Import backup</label><input class="hidden" id="importData" type="file" accept="application/json"></div><div class="divider"></div><button class="btn danger" id="clearData">Reset all study data</button><p class="hint">Reset cannot be undone. Export a backup first if you want to keep your data.</p></div>
+</div>
+<div class="panel" style="margin-top:14px"><h3>About this dashboard</h3><p class="hint">Study Space is a standalone website. It does not require an account, server, API key, or external JavaScript library. Your study data is saved in your browser using local storage; PDF files are stored locally using IndexedDB. Clearing browser data can remove this information. GitHub Pages hosts the website files, not your private study data.</p></div>
+</section>
+</main></div></div><div class="toast" id="toast"></div>
+
+<script>
+const KEY='study-space-v2';
+const today=()=>new Date().toISOString().slice(0,10);
+const dateOffset=(n)=>{let d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const uid=()=>Math.random().toString(36).slice(2,10);
+const defaults={tasks:[],schedule:[],topics:[],cards:[],notes:'',history:{},settings:{focus:25,short:5,long:15,cycle:4}};
+let data;try{data={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};data.settings={...defaults.settings,...(data.settings||{})};}catch(e){data=structuredClone(defaults)}
+data.history ||= {};data.tasks ||= [];data.schedule ||= [];data.topics ||= [];data.cards ||= [];
+function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function nav(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='analytics')renderAnalytics();if(page==='library')renderFiles();}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.page)));
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.goto)));
+$('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
+$('welcomeLine').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+' · Make today count.';
+
+// Pomodoro
+let mode='focus',left=data.settings.focus*60,interval=null,running=false;
+function dur(m){return (Number(data.settings[m])||25)*60}
+function timerDisplay(){let m=String(Math.floor(left/60)).padStart(2,'0'),s=String(left%60).padStart(2,'0');$('clock').textContent=m+':'+s;document.title=m+':'+s+' — Study Space'}
+function stopTimer(){clearInterval(interval);interval=null;running=false;$('startTimer').textContent='Start '+(mode==='focus'?'focus':'break')}
+function setMode(m){stopTimer();mode=m;left=dur(m);document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));$('timerStatus').textContent=m==='focus'?'Ready when you are.':'Take a moment to recharge.';timerDisplay()}
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+function historyToday(){return data.history[today()] ||= {minutes:0,sessions:0}}
+$('startTimer').addEventListener('click',()=>{if(running){stopTimer();$('timerStatus').textContent='Paused.';return}running=true;$('startTimer').textContent='Pause';$('timerStatus').textContent=mode==='focus'?'You are in a focus session.':'Enjoy your break.';interval=setInterval(()=>{left--;timerDisplay();if(left<=0){stopTimer();if(mode==='focus'){let h=historyToday();h.minutes+=Number(data.settings.focus);h.sessions++;save();toast('Focus session complete. Well done!');renderAll();setMode(h.sessions%data.settings.cycle===0?'long':'short')}else{toast('Break complete.');setMode('focus')}try{if(navigator.vibrate)navigator.vibrate([150,80,150])}catch(e){}}},1000)});
+$('resetTimer').addEventListener('click',()=>{stopTimer();left=dur(mode);timerDisplay();$('timerStatus').textContent='Timer reset.'});
+timerDisplay();
+
+// Tasks
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();let text=$('taskText').value.trim();if(!text)return;data.tasks.push({id:uid(),text,done:false,created:today()});$('taskText').value='';save();renderAll()});
+function toggleTask(id){let t=data.tasks.find(x=>x.id===id);if(t)t.done=!t.done;save();renderAll()}
+function deleteTask(id){data.tasks=data.tasks.filter(x=>x.id!==id);save();renderAll()}
+function taskHTML(t){return `<div class="item"><input class="task-check" type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}')"><div class="item-main"><strong class="${t.done?'done':''}">${esc(t.text)}</strong></div><button class="btn danger" onclick="deleteTask('${t.id}')">×</button></div>`}
+function renderTasks(){let remaining=data.tasks.filter(t=>!t.done).length,done=data.tasks.length-remaining,pct=data.tasks.length?Math.round(done/data.tasks.length*100):0;$('taskCounter').textContent=remaining+' remaining';$('taskList').innerHTML=data.tasks.length?data.tasks.map(taskHTML).join(''):'<div class="empty">No tasks yet. Add one above.</div>';$('taskSummary').textContent=done+' / '+data.tasks.length;$('taskPercent').textContent=pct+'%';$('taskBar').style.width=pct+'%';$('dueSummary').textContent=remaining?remaining+' task'+(remaining===1?'':'s')+' still to do.':'You are all caught up.';$('homeTasks').innerHTML=data.tasks.filter(t=>!t.done).slice(0,4).map(taskHTML).join('')||'<div class="empty">No outstanding tasks.</div>'}
+
+// Schedule
+$('scheduleDate').value=today();
+$('scheduleForm').addEventListener('submit',e=>{e.preventDefault();data.schedule.push({id:uid(),title:$('scheduleTitle').value.trim(),date:$('scheduleDate').value,time:$('scheduleTime').value,duration:Number($('scheduleDuration').value)||60,category:$('scheduleCategory').value});save();$('scheduleTitle').value='';renderSchedule();toast('Study session added')});
+function deleteSchedule(id){data.schedule=data.schedule.filter(s=>s.id!==id);save();renderSchedule()}
+function scheduleHTML(s){return `<div class="item"><div class="schedule-time">${esc(s.date)}<br>${esc(s.time)}</div><div class="item-main"><strong>${esc(s.title)}</strong><small>${esc(s.category)} · ${s.duration} min</small></div><button class="btn danger" onclick="deleteSchedule('${s.id}')">×</button></div>`}
+function renderSchedule(){let arr=[...data.schedule].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));$('scheduleList').innerHTML=arr.length?arr.map(scheduleHTML).join(''):'<div class="empty">No sessions scheduled yet.</div>';let upcoming=arr.filter(s=>s.date>=today()).slice(0,3);$('homeSchedule').innerHTML=upcoming.map(scheduleHTML).join('')||'<div class="empty">Nothing scheduled. Plan a study block.</div>'}
+
+// Medical tracker
+const seedTopics=[
+['Airway assessment and management','Resuscitation','Not started','Local airway protocol'],
+['Shock and resuscitation','Resuscitation','Not started',''],
+['Acute coronary syndrome','Cardiology','Not started','AHA / local pathway'],
+['Tachyarrhythmias and bradyarrhythmias','Cardiology','Not started',''],
+['Acute ischemic stroke','Neurology','Not started','AHA/ASA guideline'],
+['Intracranial hemorrhage','Neurology','Not started','AHA/ASA guideline'],
+['Trauma primary survey','Trauma','Not started','ATLS'],
+['Sepsis and septic shock','Critical Care','Not started','Surviving Sepsis Campaign'],
+['Pediatric respiratory distress','Pediatrics','Not started',''],
+['Fractures and dislocations','Orthopedics','Not started',''],
+['Common toxidromes','Toxicology','Not started',''],
+['Focused cardiac ultrasound','Ultrasound','Not started',''],
+['Central venous access','Procedures','Not started','Local procedure guide']
+];
+if(!data.topics.length)data.topics=seedTopics.map(a=>({id:uid(),name:a[0],specialty:a[1],status:a[2],resource:a[3],notes:''}));
+$('addTopicBtn').addEventListener('click',()=>{$('topicName').focus();$('topicId').value=''});
+$('clearTopic').addEventListener('click',clearTopicForm);
+function clearTopicForm(){$('topicForm').reset();$('topicId').value=''}
+$('topicForm').addEventListener('submit',e=>{e.preventDefault();let id=$('topicId').value,obj={id:id||uid(),name:$('topicName').value.trim(),specialty:$('topicSpecialty').value,status:$('topicStatus').value,resource:$('topicResource').value.trim(),notes:$('topicNotes').value.trim()};if(id){let i=data.topics.findIndex(t=>t.id===id);if(i>=0)data.topics[i]=obj}else data.topics.push(obj);save();clearTopicForm();renderTracker();toast('Topic saved')});
+function editTopic(id){let t=data.topics.find(x=>x.id===id);if(!t)return;$('topicId').value=t.id;$('topicName').value=t.name;$('topicSpecialty').value=t.specialty;$('topicStatus').value=t.status;$('topicResource').value=t.resource||'';$('topicNotes').value=t.notes||'';$('topicName').focus()}
+function deleteTopic(id){if(!confirm('Delete this topic?'))return;data.topics=data.topics.filter(t=>t.id!==id);save();renderTracker()}
+function renderTracker(){let specialties=[...new Set(data.topics.map(t=>t.specialty))].sort(),f=$('specialtyFilter').value;$('specialtyFilter').innerHTML='<option value="">All specialties</option>'+specialties.map(s=>`<option>${esc(s)}</option>`).join('');$('specialtyFilter').value=f;let q=$('topicSearch').value.toLowerCase(),status=$('statusFilter').value;let arr=data.topics.filter(t=>(!q||(t.name+' '+t.specialty+' '+(t.resource||'')).toLowerCase().includes(q))&&(!f||t.specialty===f)&&(!status||t.status===status));$('topicList').innerHTML=arr.length?arr.map(t=>`<div class="item"><div class="item-main"><strong>${esc(t.name)}</strong><small>${esc(t.specialty)} ${t.resource?'· '+esc(t.resource):''}</small>${t.notes?`<small>${esc(t.notes)}</small>`:''}</div><select style="width:auto;max-width:125px;padding:6px;font-size:11px" onchange="setTopicStatus('${t.id}',this.value)"><option ${t.status==='Not started'?'selected':''}>Not started</option><option ${t.status==='In progress'?'selected':''}>In progress</option><option ${t.status==='Completed'?'selected':''}>Completed</option></select><button class="btn" onclick="editTopic('${t.id}')">Edit</button><button class="btn danger" onclick="deleteTopic('${t.id}')">×</button></div>`).join(''):'<div class="empty">No matching topics.</div>';let done=data.topics.filter(t=>t.status==='Completed').length,p=data.topics.length?Math.round(done/data.topics.length*100):0;$('trackerTotal').textContent=data.topics.length;$('trackerDone').textContent=done;$('trackerProgress').textContent=p+'%';$('topicsDone').textContent=done}
+function setTopicStatus(id,s){let t=data.topics.find(x=>x.id===id);if(t)t.status=s;save();renderTracker();renderAll()}
+$('topicSearch').addEventListener('input',renderTracker);$('specialtyFilter').addEventListener('change',renderTracker);$('statusFilter').addEventListener('change',renderTracker);
+
+// Flashcards spaced repetition
+$('cardForm').addEventListener('submit',e=>{e.preventDefault();let d=new Date();d.setDate(d.getDate()+Number($('cardInitial').value));data.cards.push({id:uid(),front:$('cardFront').value.trim(),back:$('cardBack').value.trim(),deck:$('cardDeck').value.trim()||'General',due:d.toISOString().slice(0,10),interval:0,ease:2.5,reps:0});save();$('cardForm').reset();$('cardDeck').value='Emergency Medicine';renderCards();toast('Flashcard added')});
+$('newCardBtn').addEventListener('click',()=>$('cardFront').focus());$('cardSearch').addEventListener('input',renderCards);
+let reviewQueue=[],reviewIndex=0,flipped=false;
+function dueCards(){return data.cards.filter(c=>c.due<=today())}
+function beginReview(){reviewQueue=dueCards().map(c=>c.id);reviewIndex=0;flipped=false;renderReview()}
+function renderReview(){let c=data.cards.find(x=>x.id===reviewQueue[reviewIndex]);$('reviewDueLabel').textContent=dueCards().length+' due';$('reviewDueCount').textContent=dueCards().length;$('reviewTotalCount').textContent=data.cards.length;if(!c){$('reviewArea').classList.add('hidden');$('reviewEmpty').classList.remove('hidden');$('reviewEmpty').textContent=reviewQueue.length?'Session complete — nice work!':'No cards due right now. Add cards or come back later.';return}$('reviewEmpty').classList.add('hidden');$('reviewArea').classList.remove('hidden');$('reviewPosition').textContent=`Card ${reviewIndex+1} of ${reviewQueue.length}`;$('reviewDeckCount').textContent=c.deck;$('flashQuestion').textContent=flipped?c.back:c.front;$('flashcard').querySelector('small').textContent=flipped?'Answer':'Question';$('flashcard').classList.toggle('answer',flipped);$('flipCard').classList.toggle('hidden',flipped);$('gradeArea').classList.toggle('hidden',!flipped)}
+$('flipCard').addEventListener('click',()=>{flipped=true;renderReview()});
+document.querySelectorAll('[data-grade]').forEach(b=>b.addEventListener('click',()=>{let c=data.cards.find(x=>x.id===reviewQueue[reviewIndex]);if(!c)return;let grade=b.dataset.grade;let intervals={again:1,hard:Math.max(1,Math.round((c.interval||1)*1.2)),good:c.interval===0?1:Math.max(1,Math.round(c.interval*c.ease)),easy:c.interval===0?4:Math.max(2,Math.round(c.interval*c.ease*1.3))};c.interval=intervals[grade];if(grade==='again')c.ease=Math.max(1.3,c.ease-.2);if(grade==='easy')c.ease+=.15;c.reps=(c.reps||0)+1;let d=new Date();d.setDate(d.getDate()+c.interval);c.due=d.toISOString().slice(0,10);save();reviewIndex++;flipped=false;renderReview();renderCards();renderAll()}));
+function deleteCard(id){data.cards=data.cards.filter(c=>c.id!==id);save();renderCards();beginReview();renderAll()}
+function renderCards(){let q=$('cardSearch').value.toLowerCase(),arr=data.cards.filter(c=>(c.front+' '+c.back+' '+c.deck).toLowerCase().includes(q));$('cardList').innerHTML=arr.length?arr.map(c=>`<div class="item"><div class="item-main"><strong>${esc(c.front)}</strong><small>${esc(c.deck)} · Due ${esc(c.due)} · ${c.interval||0} day interval</small></div><span class="tag ${c.due<=today()?'amber':'green'}">${c.due<=today()?'Due':'Scheduled'}</span><button class="btn danger" onclick="deleteCard('${c.id}')">×</button></div>`).join(''):'<div class="empty">No flashcards match your search.</div>';$('cardsCount').textContent=data.cards.length}
+
+// Clinical calculators
+function val(id){return parseFloat($(id).value)}
+function calc(ids,fn){ids.forEach(id=>$(id).addEventListener('input',fn));fn()}
+calc(['bmiW','bmiH'],()=>{let w=val('bmiW'),h=val('bmiH')/100;$('bmiResult').textContent=w>0&&h>0?(w/(h*h)).toFixed(1)+' kg/m²':'—'});
+calc(['na','glu'],()=>{let n=val('na'),g=val('glu');$('naResult').textContent=Number.isFinite(n)&&Number.isFinite(g)?(n+1.6*Math.max(0,(g-100)/100)).toFixed(1)+' mmol/L':'—'});
+calc(['agNa','agCl','hco3'],()=>{let n=val('agNa'),c=val('agCl'),b=val('hco3');$('agResult').textContent=[n,c,b].every(Number.isFinite)?(n-c-b).toFixed(1)+' mmol/L':'—'});
+calc(['ca','alb'],()=>{let c=val('ca'),a=val('alb');$('caResult').textContent=Number.isFinite(c)&&Number.isFinite(a)?(c+.8*(4-a)).toFixed(2)+' mg/dL':'—'});
+calc(['sbp','dbp'],()=>{let s=val('sbp'),d=val('dbp');$('mapResult').textContent=Number.isFinite(s)&&Number.isFinite(d)?((s+2*d)/3).toFixed(0)+' mmHg':'—'});
+calc(['fluidW'],()=>{let w=val('fluidW');if(!(w>0)){$('fluidResult').textContent='—';return}let rate=w<=10?4*w:w<=20?40+2*(w-10):60+1*(w-20);$('fluidResult').textContent=rate.toFixed(0)+' mL/hr'});
+
+// IndexedDB PDF/document library
+const DB='study-space-files-v1',STORE='files';let db;
+function openDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window)){reject(Error('IndexedDB unavailable'));return}let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function allFiles(){db ||= await openDB();return new Promise((res,rej)=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function renderFiles(){try{let files=await allFiles();$('fileCount').textContent=files.length+' files';$('fileList').innerHTML=files.length?files.sort((a,b)=>b.added-a.added).map(f=>`<div class="item"><div class="item-main"><strong>${esc(f.name)}</strong><small>${(f.size/1024/1024).toFixed(2)} MB · Added ${new Date(f.added).toLocaleDateString()}</small></div><button class="btn soft" onclick="openFile('${f.id}')">Open</button><button class="btn danger" onclick="deleteFile('${f.id}')">×</button></div>`).join(''):'<div class="empty">Your library is empty. Add a PDF or document above.</div>'}catch(e){$('fileList').innerHTML='<div class="empty">Local file storage is not available in this browser.</div>'}}
+$('fileInput').addEventListener('change',async e=>{try{db ||= await openDB();for(const f of e.target.files){await new Promise((res,rej)=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).put({id:uid(),name:f.name,size:f.size,type:f.type,added:Date.now(),blob:f});r.onsuccess=res;r.onerror=()=>rej(r.error)})}toast('Files added to your library');e.target.value='';renderFiles()}catch(err){toast('Could not save files in this browser')}})
+async function openFile(id){let files=await allFiles(),f=files.find(x=>x.id===id);if(!f)return;let url=URL.createObjectURL(f.blob);let a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';if(f.type!=='application/pdf')a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+async function deleteFile(id){if(!confirm('Remove this file from your local library?'))return;db ||= await openDB();await new Promise(res=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).delete(id);r.onsuccess=res});renderFiles()}
+
+// Analytics
+function renderAnalytics(){let days=Array.from({length:7},(_,i)=>dateOffset(i-6)),records=days.map(d=>data.history[d]||{minutes:0,sessions:0}),mins=records.reduce((a,b)=>a+b.minutes,0),sessions=records.reduce((a,b)=>a+b.sessions,0);$('analyticsMinutes').textContent=mins;$('analyticsSessions').textContent=sessions;$('analyticsAverage').textContent=Math.round(mins/7);let max=Math.max(30,...records.map(r=>r.minutes));$('weekChart').innerHTML=records.map((r,i)=>`<div class="daycol"><b>${r.minutes||''}</b><div class="daybar" style="height:${Math.max(3,r.minutes/max*100)}%"></div><small>${new Date(days[i]+'T12:00:00').toLocaleDateString(undefined,{weekday:'short'})}</small></div>`).join('');let done=data.topics.filter(t=>t.status==='Completed').length,p=data.topics.length?done/data.topics.length*100:0;$('analyticsTopics').textContent=done+' / '+data.topics.length;$('analyticsTopicBar').style.width=p+'%';$('analyticsCards').textContent=data.cards.length;$('analyticsDue').textContent=dueCards().length+' cards due for review.'}
+function renderAll(){renderTasks();renderSchedule();renderTracker();renderStats();renderCards();renderAnalytics()}
+function renderStats(){let records=Object.entries(data.history).filter(([d])=>d>=dateOffset(-6)&&d<=today()).map(x=>x[1]);$('weekMinutes').textContent=records.reduce((a,r)=>a+(r.minutes||0),0);$('timerSessions').textContent=historyToday().sessions||0;$('timerMinutes').textContent=historyToday().minutes||0;$('dueCount').textContent=dueCards().length;$('dueCards').textContent=dueCards().length+' cards';$('cardsCount').textContent=data.cards.length}
+renderTracker();renderTasks();renderSchedule();renderCards();beginReview();renderStats();renderAnalytics();
+
+// Settings
+function fillSettings(){$('setFocus').value=data.settings.focus;$('setShort').value=data.settings.short;$('setLong').value=data.settings.long;$('setCycle').value=data.settings.cycle}
+fillSettings();$('saveSettings').addEventListener('click',()=>{let f=Number($('setFocus').value),s=Number($('setShort').value),l=Number($('setLong').value),c=Number($('setCycle').value);if(![f,s,l,c].every(Number.isFinite)||f<1||f>180||s<1||s>60||l<1||l>90||c<2||c>10){toast('Please check the timer values');return}data.settings={focus:f,short:s,long:l,cycle:c};save();setMode(mode);toast('Settings saved')});
+$('exportData').addEventListener('click',()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='study-space-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url)});
+$('importData').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!d||typeof d!=='object'||!Array.isArray(d.tasks)||!Array.isArray(d.cards)||!Array.isArray(d.topics))throw Error();data={...defaults,...d,settings:{...defaults.settings,...d.settings}};save();fillSettings();renderAll();beginReview();toast('Backup imported')}catch(err){toast('That backup file is not valid')}e.target.value=''});
+$('clearData').addEventListener('click',()=>{if(!confirm('Delete all tasks, notes, flashcards, schedules, tracker topics, and study history? This cannot be undone.'))return;data=structuredClone(defaults);save();fillSettings();$('notes')&&($('notes').value='');renderAll();beginReview();toast('Study data reset')});
+</script>
+</body></html>
